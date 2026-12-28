@@ -59,13 +59,13 @@ def header(cur):
     cc = ' aria-current="page"' if cur == "/contact.html" else ""
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="bar">
-  <a class="logo" href="/" aria-label="AGLS home"><img src="/assets/art/agls-mark.svg" alt="" width="40" height="40"><span><b>AGLS</b><small>Advanced Geriatric Life Support</small></span></a>
+  <a class="logo" href="/" aria-label="AGLS home"><img src="/assets/art/agls-logo-header.svg" alt="AGLS, Advanced Geriatric Life Support" height="44"></a>
   <button id="mb" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav class="main" id="nav" aria-label="Main">{groups}<a href="/contact.html"{cc}>Contact</a><a href="/login.html" data-signin>Sign in</a><a class="go" href="/join.html">Join AGLS</a></nav>
 </div></header>'''
 
 FOOTER = f'''<footer class="foot"><div class="cols">
-  <div><p class="motto">Advancing Geriatric Medicine. Preserving Dignity. Empowering Ageing.</p></div>
+  <div><img src="/assets/art/agls-logo-full.svg" alt="AGLS, Advanced Geriatric Life Support" style="width:200px;margin-bottom:18px"><p class="motto">Advancing Geriatric Medicine. Preserving Dignity. Empowering Ageing.</p></div>
   <div><h4>AGLS</h4><ul><li><a href="/about.html">About</a></li><li><a href="/legacy.html">Our legacy</a></li><li><a href="/leadership.html">Leadership</a></li><li><a href="/join.html">Join AGLS</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
   <div><h4>Explore</h4><ul><li><a href="/clinical.html">Clinical</a></li><li><a href="/learn/">Online course</a></li><li><a href="/education.html">Education</a></li><li><a href="/research.html">Research</a></li><li><a href="/families.html">Older people and families</a></li><li><a href="/news.html">News and events</a></li></ul></div>
   <div><h4>Help</h4><ul><li><a href="/login.html">Sign in</a></li><li><a href="/verify.html">Verify a certificate</a></li><li><a href="/privacy.html">Privacy and cookies</a></li><li><a href="/terms.html">Website terms</a></li><li><a href="/accessibility.html">Accessibility</a></li><li><a href="/sitemap.html">Sitemap</a></li></ul></div>
@@ -146,12 +146,12 @@ COURSE_CARD = '''<div class="feature">
 </div>'''
 
 DEDICATION = '''<div class="memorials">
-<article class="memorial"><img src="/assets/people/vinayak-male.jpg" alt="Portrait of Dr Vinayak Dhondiba Male" width="800" height="1000" loading="lazy">
+<article class="memorial"><img src="/assets/people/vinayak-male.jpg" alt="Portrait of Dr Vinayak Dhondiba Male" width="1000" height="1250" loading="lazy">
 <h3>Dr Vinayak Dhondiba Male</h3><div class="role">Former Director, Government of Maharashtra Health Services, Maharashtra</div>
 <p>Dr Vinayak Dhondiba Male was a dedicated medical professional who served in Maharashtra's public health system until his passing in February 2018.</p>
 <p>Registered with the Maharashtra Medical Council, he contributed to state healthcare administration and medical service. He was respected among colleagues and communities for his commitment to public welfare, clinical care and the advancement of public healthcare.</p>
 <p>His legacy represents the values of service, humanity, generosity and responsibility towards society.</p></article>
-<article class="memorial"><img src="/assets/people/sameer-kadam.jpg" alt="Portrait of Dr Sameer Sudhir Kadam" width="800" height="1000" loading="lazy">
+<article class="memorial"><img src="/assets/people/sameer-kadam.jpg" alt="Portrait of Dr Sameer Sudhir Kadam" width="1000" height="1250" loading="lazy">
 <h3>Dr Sameer Sudhir Kadam</h3><div class="role">Cardiothoracic and Vascular Surgeon · Academic Leader, MGM Institute of Health Sciences, Navi Mumbai, India</div>
 <p>Dr Sameer Sudhir Kadam was a cardiothoracic and vascular surgeon and academic leader at MGM Institute of Health Sciences (MGMIHS), Navi Mumbai, India. He passed away in March 2026.</p>
 <p>His contribution to specialist surgical care and medical academia forms an important part of the dedication behind AGLS.</p>
@@ -225,7 +225,7 @@ def build():
 
 <section class="band dedic center"><div class="in" style="max-width:900px">
   <p class="eyebrow">In honour of those who served</p>
-  <div class="names"><div><img src="/assets/people/vinayak-male.jpg" alt="Portrait of Dr Vinayak Dhondiba Male" width="800" height="1000" loading="lazy">Dr Vinayak Dhondiba Male<small>Former Director, Maharashtra Health Services</small></div><div><img src="/assets/people/sameer-kadam.jpg" alt="Portrait of Dr Sameer Sudhir Kadam" width="800" height="1000" loading="lazy">Dr Sameer Sudhir Kadam<small>Cardiothoracic and Vascular Surgeon, MGM Institute of Health Sciences</small></div></div>
+  <div class="names"><div><img src="/assets/people/vinayak-male.jpg" alt="Portrait of Dr Vinayak Dhondiba Male" width="1000" height="1250" loading="lazy">Dr Vinayak Dhondiba Male<small>Former Director, Maharashtra Health Services</small></div><div><img src="/assets/people/sameer-kadam.jpg" alt="Portrait of Dr Sameer Sudhir Kadam" width="1000" height="1250" loading="lazy">Dr Sameer Sudhir Kadam<small>Cardiothoracic and Vascular Surgeon, MGM Institute of Health Sciences</small></div></div>
   <a class="btn line" href="/legacy.html">Read the dedication</a>
 </div></section>''', cur="/")
 
