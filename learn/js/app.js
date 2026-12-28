@@ -677,10 +677,10 @@ function certificate() {
         <rect x="22" y="22" width="1079" height="750" rx="18" fill="none" stroke="url(#cg)" stroke-width="2.5"/>
         <rect x="44" y="44" width="1035" height="706" rx="10" fill="none" stroke="#16171a" stroke-opacity=".25" stroke-width=".8"/>
         <text font-size="5.2" letter-spacing=".6" fill="#6b5a86" font-family="Jost,sans-serif"><textPath href="#mt">${micro.repeat(28)}</textPath></text>
-        <image href="assets/agls-logo.svg" x="331" y="200" width="460" height="120" opacity=".05"/>
+        <image href="assets/agls-logo.png" x="341" y="150" width="440" height="258" opacity=".06"/>
       </svg>
       <div class="cert-in">
-        <img class="cert-logo" src="assets/agls-logo.svg" alt="AGLS">
+        <img class="cert-logo" src="assets/agls-logo.png" alt="AGLS">
         <p class="cert-kicker">AGLS · Certificate of completion</p>
         <p class="cert-small">This certifies that</p>
         <h2 class="cert-name">${esc(c.name)}</h2>
