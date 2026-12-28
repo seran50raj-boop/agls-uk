@@ -75,6 +75,8 @@ if (evBoxes.length || evSels.length) {
   });
   evBoxes.forEach(box => {
     const list = rows.slice(0, Number(box.dataset.limit) || 99);
+    if (!list.length && box.hasAttribute("data-hide-empty")) { box.closest("section")?.setAttribute("hidden", ""); return; }
+    box.closest("[data-section-if]")?.removeAttribute("hidden");
     if (!list.length) { box.innerHTML = `<article class="card"><h3>Dates to be announced</h3><p>No dates are published yet. <a href="/news.html#register">Register your interest</a> and we'll email you when places open.</p></article>`; return; }
     box.innerHTML = list.map(r => `<article class="card"><span class="tag${r.status === "closed" || r.status === "full" ? " grey" : ""}">${esc(STATUS[r.status] || "Announced")}</span>
       <h3>${esc(r.title)}</h3><p class="note">${esc(KIND[r.kind] || "Event")}${r.mode ? " · " + esc(r.mode) : ""}</p>

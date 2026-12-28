@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="A pulse line crossing green hills under a rising sun">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12302c"/><stop offset="1" stop-color="#0f5b54"/></linearGradient>
+<radialGradient id="g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f0c977" stop-opacity=".55"/><stop offset="1" stop-color="#f0c977" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="900" fill="url(#s)"/>
+<circle cx="600" cy="520" r="300" fill="url(#g)"/>
+<circle cx="600" cy="520" r="120" fill="#e3ab4d"/>
+<path d="M0 600 C200 560 380 580 600 600 S980 560 1200 590 V900 H0Z" fill="#1f4d3a"/>
+<path d="M0 690 C240 650 460 670 640 690 S1000 650 1200 680 V900 H0Z" fill="#183f30"/>
+<path d="M0 470 H330 L372 470 L400 400 L436 560 L470 300 L508 620 L540 470 L600 470 H1200" fill="none" stroke="#fffcf6" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="470" cy="300" r="10" fill="#fffcf6"/>
+</svg>

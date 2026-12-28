@@ -46,37 +46,36 @@ def chips(items):
 NAV = [
     ("About", [("About AGLS", "/about.html"), ("Our legacy and four pillars", "/legacy.html"), ("Leadership and contributors", "/leadership.html")]),
     ("Clinical", [("Clinical geriatric medicine", "/clinical.html"), ("Specialist geriatric disciplines", "/specialist.html")]),
-    ("Education", [("Education and training", "/education.html"), ("AGLS online course", "/learn/"), ("Research and innovation", "/research.html")]),
+    ("Learn", [("The AGLS online course", "/learn/"), ("Education and training", "/education.html"), ("Research and innovation", "/research.html")]),
     ("Older people", [("Older people and families", "/families.html"), ("Advocacy and healthy ageing", "/advocacy.html")]),
     ("News", [("News, conferences and events", "/news.html"), ("Publications and resources", "/publications.html")]),
 ]
-LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#0b4f4a"/><path d="M20 31V18M20 23l-5-4M20 21l5-4M14 31c2-2 4-2 6 0 2-2 4-2 6 0" stroke="#e8c97f" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M8 18c1-6 6-10 12-10s11 4 12 10c-4-2-8-1-12-1s-8-1-12 1z" fill="#e8c97f"/></svg>'
 
 def header(cur):
     groups = ""
-    for i, (name, links) in enumerate(NAV):
+    for name, links in NAV:
         items = "".join(f'<a href="{h}"{" aria-current=page" if h == cur else ""}>{e(t)}</a>' for t, h in links)
         groups += f'<div><button type="button" aria-haspopup="true">{e(name)}</button><div class="menu">{items}</div></div>'
     cc = ' aria-current="page"' if cur == "/contact.html" else ""
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="bar">
-  <a class="logo" href="/" aria-label="AGLS home">{LOGO}<span><b>AGLS</b><small>Advanced Geriatric Life Support</small></span></a>
+  <a class="logo" href="/" aria-label="AGLS home"><img src="/assets/art/agls-mark.svg" alt="" width="40" height="40"><span><b>AGLS</b><small>Advanced Geriatric Life Support</small></span></a>
   <button id="mb" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav class="main" id="nav" aria-label="Main">{groups}<a href="/contact.html"{cc}>Contact</a><a class="go" href="/join.html">Join AGLS</a><a href="/login.html" data-signin>Sign in</a></nav>
+  <nav class="main" id="nav" aria-label="Main">{groups}<a href="/contact.html"{cc}>Contact</a><a href="/login.html" data-signin>Sign in</a><a class="go" href="/join.html">Join AGLS</a></nav>
 </div></header>'''
 
 FOOTER = f'''<footer class="foot"><div class="cols">
-  <div><p class="motto">His philosophy. Their legacy. Our responsibility. A future for generations.</p><p style="font-size:15px">Advancing Geriatric Medicine. Preserving Dignity. Empowering Ageing.</p></div>
-  <div><h4>About</h4><ul><li><a href="/about.html">About AGLS</a></li><li><a href="/legacy.html">Our legacy</a></li><li><a href="/leadership.html">Leadership</a></li><li><a href="/join.html">Join AGLS</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
-  <div><h4>Explore</h4><ul><li><a href="/clinical.html">Clinical</a></li><li><a href="/specialist.html">Specialist disciplines</a></li><li><a href="/education.html">Education</a></li><li><a href="/research.html">Research</a></li><li><a href="/families.html">Older people and families</a></li><li><a href="/news.html">News and events</a></li></ul></div>
-  <div><h4>Site</h4><ul><li><a href="/login.html">Sign in</a></li><li><a href="/verify.html">Verify a certificate</a></li><li><a href="/privacy.html">Privacy and cookies</a></li><li><a href="/terms.html">Website terms</a></li><li><a href="/accessibility.html">Accessibility</a></li><li><a href="/sitemap.html">Sitemap</a></li></ul></div>
+  <div><p class="motto">Advancing Geriatric Medicine. Preserving Dignity. Empowering Ageing.</p></div>
+  <div><h4>AGLS</h4><ul><li><a href="/about.html">About</a></li><li><a href="/legacy.html">Our legacy</a></li><li><a href="/leadership.html">Leadership</a></li><li><a href="/join.html">Join AGLS</a></li><li><a href="/contact.html">Contact</a></li></ul></div>
+  <div><h4>Explore</h4><ul><li><a href="/clinical.html">Clinical</a></li><li><a href="/learn/">Online course</a></li><li><a href="/education.html">Education</a></li><li><a href="/research.html">Research</a></li><li><a href="/families.html">Older people and families</a></li><li><a href="/news.html">News and events</a></li></ul></div>
+  <div><h4>Help</h4><ul><li><a href="/login.html">Sign in</a></li><li><a href="/verify.html">Verify a certificate</a></li><li><a href="/privacy.html">Privacy and cookies</a></li><li><a href="/terms.html">Website terms</a></li><li><a href="/accessibility.html">Accessibility</a></li><li><a href="/sitemap.html">Sitemap</a></li></ul></div>
 </div>
-<div class="small"><span>© {YEAR} AGLS</span><span>Website and online learning: Dr Rajkumar Elanjeran, Simulation and Technical Director</span></div>
+<div class="small"><span>© {YEAR} AGLS · Advanced Geriatric Life Support</span><span>Educational content, not individual medical advice.</span></div>
 </footer>'''
 
 def page(path, title, desc, body, cur=None, scripts=("site",), noindex=False):
-    full = "AGLS" if path == "/index.html" else f"{title} · AGLS"
-    canon = SITE + ("/" if path == "/index.html" else path)
+    full = "AGLS · Advanced Geriatric Life Support" if path == "/index.html" else f"{title} · AGLS"
+    canon = SITE + ("/" if path == "/index.html" else path.replace("/index.html", "/"))
     js = "".join(f'<script type="module" src="/js/{s}.js"></script>' for s in scripts)
     robots = '<meta name="robots" content="noindex">' if noindex else ""
     doc = f'''<!DOCTYPE html>
@@ -88,8 +87,10 @@ def page(path, title, desc, body, cur=None, scripts=("site",), noindex=False):
 <meta name="description" content="{e(desc)}">{robots}
 <link rel="canonical" href="{canon}">
 <link rel="icon" href="/assets/art/agls-mark.svg" type="image/svg+xml">
+<meta name="theme-color" content="#12302c">
 <meta property="og:title" content="{e(full)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:type" content="website">
-<link rel="preload" href="/assets/fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
@@ -111,13 +112,33 @@ PAGES = []
 
 def phead(h1, p="", crumb=None, cls=""):
     c = f'<p class="crumb">{crumb}</p>' if crumb else ""
-    return f'<section class="phead band {cls}"><div class="in">{c}<h1>{h1}</h1>{f"<p>{p}</p>" if p else ""}</div></section>'
+    return f'<section class="phead {cls}"><div class="in" style="padding-inline:max(5vw,18px);max-width:calc(1200px + 10vw)"><div>{c}<h1>{h1}</h1>{f"<p>{p}</p>" if p else ""}</div><span class="sun" aria-hidden="true"></span></div></section>'
 
-PILLARS = '''<div class="pillars">
-<article><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#e8c97f" stroke-width="2" stroke-linecap="round"><path d="M10 30c4 0 7-3 14-3h6a3 3 0 0 1 0 6h-8"/><path d="M6 26h4v14H6zM10 38l14 2 16-8a3 3 0 0 0-3-5l-9 4"/><path d="M30 8v12M24 14h12"/></svg><h3>Give generously</h3><q>Raise your hands to give or keep it aside.</q><p>We believe in giving knowledge, time, mentorship, opportunities and service generously.</p></article>
-<article><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#e8c97f" stroke-width="2" stroke-linecap="round"><path d="M24 6l14 6v10c0 10-6 17-14 20C16 39 10 32 10 22V12z"/><path d="M18 24l4 4 8-9"/></svg><h3>Respect is earned, not demanded</h3><p>We believe in humility, integrity, mutual respect and preserving the dignity and autonomy of every older person.</p></article>
-<article><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#e8c97f" stroke-width="2" stroke-linecap="round"><circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c6 6 6 28 0 34M24 7c-6 6-6 28 0 34"/></svg><h3>Humanity is the religion</h3><p>Humanity must remain at the centre of healthcare, irrespective of age, background, nationality, disability or social circumstances.</p></article>
-<article><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#e8c97f" stroke-width="2" stroke-linecap="round"><circle cx="17" cy="16" r="5"/><circle cx="31" cy="16" r="5"/><path d="M7 38c0-7 5-12 10-12s7 3 7 3 2-3 7-3 10 5 10 12"/></svg><h3>Friendship is the relationship</h3><p>We value trust, professional friendship, international partnerships and multidisciplinary collaboration.</p></article>
+ICON = lambda d: f'<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{d}</svg>'
+I_GIVE = '<path d="M10 30c4 0 7-3 14-3h6a3 3 0 0 1 0 6h-8"/><path d="M6 26h4v14H6zM10 38l14 2 16-8a3 3 0 0 0-3-5l-9 4"/><path d="M30 8v12M24 14h12"/>'
+I_RESPECT = '<path d="M24 6l14 6v10c0 10-6 17-14 20C16 39 10 32 10 22V12z"/><path d="M18 24l4 4 8-9"/>'
+I_HUMAN = '<circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c6 6 6 28 0 34M24 7c-6 6-6 28 0 34"/>'
+I_FRIEND = '<circle cx="17" cy="16" r="5"/><circle cx="31" cy="16" r="5"/><path d="M7 38c0-7 5-12 10-12s7 3 7 3 2-3 7-3 10 5 10 12"/>'
+I_CLIN = '<path d="M24 40s-14-8.5-14-19a8 8 0 0 1 14-5 8 8 0 0 1 14 5c0 10.5-14 19-14 19z"/><path d="M14 24h6l3-5 4 9 3-4h5"/>'
+I_LEARN = '<path d="M6 12c6-3 12-3 18 1 6-4 12-4 18-1v26c-6-3-12-3-18 1-6-4-12-4-18-1z"/><path d="M24 13v26"/>'
+I_HOME = '<path d="M8 22L24 9l16 13"/><path d="M12 19v20h24V19"/><path d="M20 39v-9h8v9"/>'
+
+def pillars(tone=""):
+    data = [(I_GIVE, "Give generously", "Raise your hands to give or keep it aside.", "Knowledge, time, mentorship, opportunities and service, given generously."),
+            (I_RESPECT, "Respect is earned, not demanded", "", "Humility, integrity, mutual respect and the dignity and autonomy of every older person."),
+            (I_HUMAN, "Humanity is the religion", "", "Humanity at the centre of healthcare, whatever a person's age, background, nationality or circumstances."),
+            (I_FRIEND, "Friendship is the relationship", "", "Trust, professional friendship, international partnerships and multidisciplinary collaboration.")]
+    return '<div class="pillars">' + "".join(f'<article class="pillar"><span style="color:var(--sun)">{ICON(i)}</span><h3>{t}</h3>{f"<q>{q}</q>" if q else ""}<p>{p}</p></article>' for i, t, q, p in data) + "</div>"
+PILLARS = pillars()
+
+COURSE_CARD = '''<div class="feature">
+  <div class="pic" style="background:#12302c"><img src="/assets/art/pulse.svg" alt="" loading="lazy" style="object-position:50% 50%"></div>
+  <div class="txt"><span class="tag">Open now · online</span>
+    <h2 style="font-size:clamp(28px,3vw,40px)">The AGLS online course</h2>
+    <p class="lede" style="font-size:18.5px">Emergency care of older people, case by case. Written by Dr Varsha Reddy Jayar, Course Director.</p>
+    <ul class="facts"><li><b>7</b>lessons</li><li><b>4</b>patients</li><li><b>~2 h</b>at your own pace</li></ul>
+    <div class="cta"><a class="btn arrow" href="/learn/">See the course</a><a class="btn line" href="/learn/course.html">Continue</a></div>
+  </div>
 </div>'''
 
 DEDICATION = '''<div class="grid g2">
@@ -138,14 +159,7 @@ MISSION = '''<ul class="dash">
 VALUES = chips(["Humanity", "Dignity", "Compassion", "Integrity", "Generosity", "Respect", "Friendship", "Collaboration", "Innovation", "Lifelong learning"])
 EDU_NOTICE = '<p class="notice">Information on this website is for education. It is clinically reviewed, but it is not a substitute for individual advice from your own doctor or care team.</p>'
 
-COURSE_CARD = '''<article class="card" style="padding:0;overflow:hidden">
-<img src="/assets/art/banyan.svg" alt="" style="width:100%;aspect-ratio:16/7;object-fit:cover;object-position:78% 55%">
-<div style="padding:24px"><span class="tag">Open now · online</span>
-<h3 style="font-size:25px">AGLS online course: Advanced Geriatric Life Support</h3>
-<p>Interactive emergency care of older people, built around the GEMS DIAMOND approach. Course Director: Dr Varsha Reddy Jayar.</p>
-<ul><li>Seven lessons: the geriatric primary survey, basic resuscitation, delirium, falls, medicines, safety and end-of-life care</li><li>A bedside case and three practice patients</li><li>A personal care plan and a certificate anyone can verify</li></ul>
-<div class="cta"><a class="btn teal" href="/learn/">About the course</a><a class="btn line" href="/learn/course.html">Start or continue</a></div>
-<p class="note" style="margin-top:14px">For learners approved by AGLS faculty. <a href="/contact.html?about=course">Ask for a place</a></p></div></article>'''
+
 
 def enquiry_form(kind, button, thanks, fields="basic", message_label="Message", event=False):
     extra = ""
@@ -161,105 +175,83 @@ def enquiry_form(kind, button, thanks, fields="basic", message_label="Message", 
 <label>{e(message_label)}<textarea id="f-msg" name="message"></textarea></label>
 <div class="trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <p class="note" style="margin:0">We use these details only to reply to you. See our <a href="/privacy.html">privacy notice</a>.</p>
-<button class="btn teal" type="submit" style="justify-self:start">{e(button)}</button>
+<button class="btn" type="submit" style="justify-self:start">{e(button)}</button>
 <p class="msg" role="status" hidden></p>
 </form>'''
 
 # ---------- pages ----------
 def build():
-    # Home
-    page("/index.html", "Home", "AGLS is an international platform for geriatric medicine, education, research and advocacy for the dignity, independence and wellbeing of older people.", f'''
-<section class="hero"><div class="in band" style="padding-block:0">
+    # Home: short, picture-led
+    page("/index.html", "Home", "AGLS (Advanced Geriatric Life Support) is an international platform for geriatric medicine, education, research and advocacy for older people.", f'''
+<section class="hero band"><div class="in">
   <div>
-    <h1>Advancing Geriatric Medicine. Preserving Dignity. Empowering Ageing.</h1>
-    <p class="lede">An international clinical, academic, educational, research and advocacy platform for geriatric medicine, healthy ageing, and the dignity, independence and wellbeing of older people.</p>
-    <p class="care">We care for those who cared for us.</p>
-    <div class="cta"><a class="btn" href="/education.html">Explore education</a><a class="btn line" href="/join.html">Join AGLS</a></div>
+    <p class="eyebrow">Advanced Geriatric Life Support</p>
+    <h1>Advancing geriatric medicine. Preserving dignity. <em>Empowering ageing.</em></h1>
+    <p class="lede">An international platform for clinicians, educators and researchers who care for older people.</p>
+    <div class="cta"><a class="btn arrow" href="/learn/">Start the AGLS course</a><a class="btn line" href="/join.html">Join AGLS</a></div>
   </div>
-  <figure><img src="/assets/art/banyan.svg" alt="A banyan tree beside a river at sunrise, its aerial roots grown into new trunks" width="1600" height="900"></figure>
+  <figure class="arch"><img src="/assets/art/walk.svg" alt="An older person with a walking stick and a younger companion walking arm in arm along a path through green hills at sunrise" width="1200" height="1400"></figure>
 </div></section>
 
-<section class="band"><div class="in split wide">
-  <div><h2>In honour of those who served</h2>
-  <p class="lede">AGLS is dedicated to the memory and legacy of two distinguished medical professionals whose lives and work represent service, commitment, compassion and contribution to healthcare and medical education.</p>
-  <p class="quote" style="font-size:20px;line-height:1.45">Their service remains our inspiration. Their values become our responsibility. Their legacy will continue through the generations we educate and the lives we touch.</p>
-  <a href="/legacy.html">Read the dedication</a></div>
-  <div class="grid g2">
-    <article class="card"><h3>Dr Vinayak Dhondiba Male</h3><div class="role">Former Director, Government of Maharashtra Health Services</div><p>Served in Maharashtra's public health system until his passing in February 2018. His legacy represents service, humanity, generosity and responsibility towards society.</p></article>
-    <article class="card"><h3>Dr Sameer Sudhir Kadam</h3><div class="role">Cardiothoracic and Vascular Surgeon · Academic Leader, MGM Institute of Health Sciences, Navi Mumbai</div><p>Passed away in March 2026. His legacy is honoured through clinical excellence, education, academic collaboration and service to patients.</p></article>
+<section class="band quote-band"><div class="in">
+  <p class="quote">Ageing is inevitable. Losing dignity and independence should not be.</p>
+  <p class="by">We care for those who cared for us.</p>
+</div></section>
+
+<section class="band"><div class="in">
+  <div class="doors">
+    <a class="door c1" href="/clinical.html">{ICON(I_CLIN)}<h3>Clinical geriatric medicine</h3><p>Frailty, falls, delirium, dementia, medicines and the specialties of later life.</p><span class="go">Explore</span></a>
+    <a class="door c2" href="/education.html">{ICON(I_LEARN)}<h3>Education and training</h3><p>Courses, webinars, case discussions and simulation for every career stage.</p><span class="go">Learn with us</span></a>
+    <a class="door c3" href="/families.html">{ICON(I_HOME)}<h3>Older people and families</h3><p>Clear, reviewed guidance on staying well, independent and heard.</p><span class="go">Read guides</span></a>
   </div>
 </div></section>
 
-<section class="band alt" style="text-align:center"><div class="in">
-  <p class="quote" style="max-width:24em;margin:0 auto .6em">Ageing is inevitable. Losing dignity and independence should not be.</p>
-  <p class="lede" style="margin:0 auto">We empathise, rather than sympathise; empower, rather than create dependency; and treat the person, not just the disease.</p>
-</div></section>
+<section class="band" style="padding-top:0"><div class="in">{COURSE_CARD}</div></section>
 
-<section class="band forest"><div class="in">
-  <h2>The four pillars of AGLS</h2>
-  <p class="lede" style="margin-bottom:30px">Drawn from the philosophy shared during the Ethiopia panel discussion, these four principles are the ethical and cultural foundation of AGLS.</p>
+<section class="band alt"><div class="in">
+  <div class="center" style="margin-bottom:40px"><h2>Our four pillars</h2></div>
   {PILLARS}
 </div></section>
 
-<section class="band"><div class="in split">
-  <div><h2>Vision</h2><p class="quote" style="font-size:clamp(22px,2.4vw,30px);line-height:1.3">To become an internationally recognised platform advancing geriatric medicine, healthy ageing, education, research and dignified care for older people.</p>
-  <p class="label">Core values</p>{VALUES}</div>
-  <div><h2>Mission</h2>{MISSION}</div>
+<section class="band" data-section-if="events" hidden><div class="in">
+  <h2>Coming up</h2><div class="grid g3" data-events data-limit="3" data-hide-empty></div>
 </div></section>
 
-<section class="band alt"><div class="in">
-  <h2>Leadership and contributors</h2>
-  <p class="lede">Clinicians, academics and educators bringing their experience to the care of older people.</p>
-  <div class="grid g2" data-people="leadership" style="margin:26px 0"></div>
-  <p class="label">Contributors and collaborators</p><div class="chips" data-people="contributor" data-style="chips"></div>
-  <p style="margin-top:20px"><a href="/leadership.html">Meet the team</a></p>
-</div></section>
-
-<section class="band"><div class="in">
-  <h2>Clinical geriatric medicine</h2>
-  <p class="lede">A comprehensive geriatric medicine platform, from the foundations of assessment to the syndromes that shape older people's lives.</p>
-  <div class="grid g2" style="margin-top:26px">
-    <article><h3>Foundations</h3><ul class="cols2">{"".join(f'<li><a href="/topics/{slug(t)}.html">{e(t)}</a></li>' for t in FOUNDATIONS)}</ul></article>
-    <article><h3>Geriatric syndromes and conditions</h3><ul class="cols2">{"".join(f'<li><a href="/topics/{slug(t)}.html">{e(t)}</a></li>' for t in SYNDROMES)}</ul></article>
-  </div>
-  <h2 style="margin-top:56px">Specialist geriatric disciplines</h2>
-  {tiles(SPECIALIST)}
-</div></section>
-
-<section class="band navy"><div class="in split">
-  <div><h2>Education and training</h2>
-  <p class="lede">Learning across career stages and professions, from medical students to consultants, nurses, allied health and care-home teams.</p>
-  <h3 style="font-size:19px;margin-top:22px">How we teach</h3>
-  {chips(["International webinars and grand rounds", "Clinical case discussions", "Journal clubs", "Masterclasses and workshops", "Simulation-based learning", "Mentorship and fellowships", "Conferences"])}
-  <p style="margin-top:24px"><a class="btn line" href="/education.html">Education and training</a></p></div>
-  {COURSE_CARD}
-</div></section>
-
-<section class="band"><div class="in split wide">
-  <div><h2>Research and innovation</h2><p class="lede">An international platform for collaborative research in ageing, with research networks, shared protocols, publications and educational technology projects to come.</p><a href="/research.html">Research priorities</a></div>
-  <div><p class="label" style="margin-top:0">Priority areas</p>{chips(RESEARCH)}</div>
-</div></section>
-
-<section class="band alt"><div class="in split wide">
-  <div><h2>Older people, families and advocacy</h2><p class="lede">Older people are individuals with rights, preferences, identities and contributions, not simply recipients of care.</p>{EDU_NOTICE}</div>
-  {tiles(FAMILIES)}
-</div></section>
-
-<section class="band teal" style="text-align:center"><div class="in narrow">
-  <h2>International collaboration</h2>
-  <p class="lede" style="margin:0 auto 22px">AGLS builds academic and clinical partnerships across countries and disciplines. Institutions, societies and educators interested in working together are welcome to get in touch.</p>
-  <a class="btn" href="/contact.html#collaborate">Collaborate with us</a>
-</div></section>
-
-<section class="band"><div class="in">
-  <h2>Upcoming events</h2><div class="grid g3" data-events data-limit="3"></div>
-  <h2 style="margin-top:56px">Latest news and publications</h2><div data-posts data-kind="news,article,publication" data-limit="4"></div>
-</div></section>
-
-<section class="band forest"><div class="in split">
-  <div><h2>Join AGLS</h2><p class="lede">Clinicians, academics, educators, researchers and healthcare professionals who share these values are invited to take part.</p></div>
-  <div class="cta" style="align-self:center"><a class="btn" href="/join.html">Join AGLS</a><a class="btn line" href="/contact.html">Contact us</a></div>
+<section class="band dedic center"><div class="in narrow">
+  <p class="eyebrow">In honour of those who served</p>
+  <div class="names"><div>Dr Vinayak Dhondiba Male<small>Former Director, Maharashtra Health Services</small></div><div>Dr Sameer Sudhir Kadam<small>Cardiothoracic and Vascular Surgeon, MGM Institute of Health Sciences</small></div></div>
+  <a class="btn line" href="/legacy.html">Read the dedication</a>
 </div></section>''', cur="/")
+
+    # Course intro
+    page("/learn/index.html", "The AGLS online course", "AGLS online course: seven lessons on the emergency care of older people, a bedside case, three practice patients and a certificate.", phead("Older patients. Hidden emergencies.", "The AGLS online course, for doctors, nurses and paramedics in emergency and acute care.", cls="deep") + '''
+<section class="band"><div class="in split wide">
+  <div><h2>What it covers</h2><p class="lede">Seven short lessons. Already know one? Pass a three-question check and skip it.</p>
+    <div class="cta" style="margin-top:26px"><a class="btn arrow" href="/learn/course.html" data-start>Start the course</a></div>
+    <p class="note" style="margin-top:14px">For learners approved by AGLS faculty. You sign in with a code emailed to you. <a href="/contact.html?about=course">Ask for a place</a></p></div>
+  <div class="lessons">
+    <div><span><h3>The older patient</h3><p>Less reserve, atypical illness and the GEMS Diamond.</p></span></div>
+    <div><span><h3>Resuscitating the older adult</h3><p>A to E, shock and cardiac arrest, adjusted for age.</p></span></div>
+    <div><span><h3>Delirium, dementia and capacity</h3><p>Screen, find the cause, calm without restraint.</p></span></div>
+    <div><span><h3>Falls, frailty and injury</h3><p>Every fall is a medical event.</p></span></div>
+    <div><span><h3>Medicines that harm</h3><p>The Beers criteria, in everyday prescriptions.</p></span></div>
+    <div><span><h3>Elder abuse and safe discharge</h3><p>See them alone; plan a discharge that holds.</p></span></div>
+    <div><span><h3>Goals of care and the end of life</h3><p>Talk early, recommend clearly, keep them comfortable.</p></span></div>
+  </div>
+</div></section>
+<section class="band alt"><div class="in">
+  <h2 style="margin-bottom:34px">How it works</h2>
+  <div class="steps">
+    <div><h3>Learn</h3><p>One idea per card, each with a diagram.</p></div>
+    <div><h3>Practise</h3><p>Count a breathing rate, do CPR, spot risky drugs.</p></div>
+    <div><h3>Treat Mrs Kamala, 81</h3><p>Ten decisions through one admission, from the emergency department to discharge.</p></div>
+    <div><h3>Plan and certify</h3><p>Write a 4Ms plan for a patient of your own and receive your certificate.</p></div>
+  </div>
+</div></section>
+<section class="band"><div class="in split" style="align-items:center">
+  <div class="person" style="padding:28px"><div class="mono big" aria-hidden="true" style="width:120px;height:120px;font-size:40px">VR</div><div><p class="eyebrow" style="margin:0 0 6px">Course author and director</p><h3 style="font-size:26px">Dr Varsha Reddy Jayar</h3><p>Specialty Doctor in Geriatric Medicine, Royal Lancaster Infirmary. MD Geriatric Medicine, ACMDC, AFIH, FAM; Palliative Care and Music Therapy; Bioethics and Health Law.</p></div></div>
+  <div><p class="notice">Free to use. You can't fail: the certificate needs you to finish, not to score. It is not accredited CPD and does not replace your local protocols.</p></div>
+</div></section>''', cur="/learn/")
 
     # About
     page("/about.html", "About AGLS", "What AGLS is: an international platform for clinical excellence, education, research and advocacy in geriatric medicine.",
@@ -286,14 +278,14 @@ def build():
 
     # Legacy + pillars
     page("/legacy.html", "Our legacy and four pillars", "AGLS is dedicated to Dr Vinayak Dhondiba Male and Dr Sameer Sudhir Kadam, and built on four pillars.",
-    phead("Our legacy and four pillars", "AGLS is dedicated to the memory and legacy of two distinguished medical professionals whose lives and work represent service, commitment, compassion and contribution to healthcare and medical education.", cls="forest") + f'''
+    phead("Our legacy and four pillars", "AGLS is dedicated to the memory and legacy of two distinguished medical professionals whose lives and work represent service, commitment, compassion and contribution to healthcare and medical education.", cls="deep") + f'''
 <section class="band"><div class="in"><h2>In honour of those who served</h2>{DEDICATION}</div></section>
 <section class="band alt"><div class="in narrow">
   <h2>The purpose of this dedication</h2>
   <p class="lede">AGLS will carry forward the values represented by these two professionals: service to humanity, commitment to healthcare, professional integrity, education and the belief that medical knowledge should benefit society.</p>
   <p class="quote" style="font-size:24px;line-height:1.4">Their service remains our inspiration. Their values become our responsibility. Their legacy will continue through the generations we educate and the lives we touch.</p>
 </div></section>
-<section class="band forest" id="pillars"><div class="in"><h2>The four pillars of AGLS</h2>
+<section class="band deep" id="pillars"><div class="in"><h2>The four pillars of AGLS</h2>
   <p class="lede" style="margin-bottom:30px">These four principles, drawn from the philosophy shared during the Ethiopia panel discussion, form the ethical and cultural foundation of AGLS.</p>{PILLARS}</div></section>''')
 
     # Leadership
@@ -317,7 +309,7 @@ def build():
   <p style="margin-top:30px"><a href="/specialist.html">Specialist geriatric disciplines</a></p>
 </div></section>
 <section class="band alt"><div class="in"><h2>Latest clinical articles</h2><div data-posts data-section="clinical" data-empty="Clinical articles are being written and reviewed. Each will show its author, clinical reviewer, references and review date."></div></div></section>
-<section class="band"><div class="in narrow"><h2>Multidisciplinary collaboration</h2><p class="lede">The platform welcomes contributions from geriatricians, emergency physicians, surgeons, cardiologists, neurologists, psychiatrists, oncologists, nephrologists, endocrinologists, nurses, pharmacists, physiotherapists, occupational therapists, speech and language therapists, dietitians, social care professionals and other relevant disciplines.</p><a class="btn teal" href="/join.html">Contribute to AGLS</a></div></section>''')
+<section class="band"><div class="in narrow"><h2>Multidisciplinary collaboration</h2><p class="lede">The platform welcomes contributions from geriatricians, emergency physicians, surgeons, cardiologists, neurologists, psychiatrists, oncologists, nephrologists, endocrinologists, nurses, pharmacists, physiotherapists, occupational therapists, speech and language therapists, dietitians, social care professionals and other relevant disciplines.</p><a class="btn" href="/join.html">Contribute to AGLS</a></div></section>''')
     page("/specialist.html", "Specialist geriatric disciplines", "Thirteen specialist areas of geriatric medicine, from orthogeriatrics to community geriatrics.",
     phead("Specialist geriatric disciplines", "Geriatric medicine meets every specialty. Each discipline has its own page of reviewed articles and resources.") + f'''
 <section class="band"><div class="in">{tiles(SPECIALIST)}</div></section>
@@ -325,7 +317,7 @@ def build():
 
     for s_, t, sec, stitle, shref in TOPICS:
         page(f"/topics/{s_}.html", t, f"{t}: AGLS articles and resources.",
-        phead(e(t), "", crumb=f'<a href="{shref}">{e(stitle)}</a>', cls="forest" if sec == "families" else "") + f'''
+        phead(e(t), "", crumb=f'<a href="{shref}">{e(stitle)}</a>', cls="deep" if sec == "families" else "") + f'''
 <section class="band"><div class="in">
   <div data-posts data-topic="{s_}" data-empty="Articles on this topic are being prepared and clinically reviewed. They will appear here once approved."></div>
   {EDU_NOTICE if sec == "families" else ""}
@@ -334,7 +326,7 @@ def build():
 
     # Education
     page("/education.html", "Education and training", "AGLS education across career stages: the AGLS online course, workshops, webinars, grand rounds, simulation and mentorship.",
-    phead("Education and training", "Learning across career stages and professional groups.", cls="navy") + f'''
+    phead("Education and training", "Learning across career stages and professional groups.", cls="deep") + f'''
 <section class="band"><div class="in split">
   <div><h2>The AGLS online course</h2><p class="lede">Our first course is live: an interactive, case-based introduction to the emergency care of older people.</p>
   <p>It is free for learners approved by AGLS faculty. Sign in with your email and a one-time code; progress is saved so you can carry on from any device.</p></div>
@@ -345,7 +337,7 @@ def build():
   <div><h2>How we teach</h2><ul class="dash"><li>International webinars and grand rounds</li><li>Clinical case discussions</li><li>Journal clubs and evidence-based updates</li><li>Masterclasses and practical workshops</li><li>Simulation-based learning</li><li>Mentorship and fellowship opportunities</li><li>Conferences and collaborative educational programmes</li></ul></div>
 </div></section>
 <section class="band"><div class="in"><h2>Upcoming courses and events</h2><div class="grid g3" data-events></div></div></section>
-<section class="band navy" id="register"><div class="in split">
+<section class="band deep" id="register"><div class="in split">
   <div><h2>Register your interest</h2><p class="lede">Tell us which course or event you are interested in and we will email you when places open.</p></div>
   {enquiry_form("event", "Register my interest", "Thank you. We'll email you when places open.", fields="org", message_label="Anything we should know?", event=True)}
 </div></section>''')
@@ -358,18 +350,18 @@ def build():
   <div>{chips(RESEARCH)}</div>
 </div></section>
 <section class="band alt"><div class="in"><h2>Research news and outputs</h2><div data-posts data-section="research" data-empty="Research projects and outputs will be listed here."></div></div></section>
-<section class="band teal" id="collaborate"><div class="in split">
+<section class="band deep" id="collaborate"><div class="in split">
   <div><h2>Propose a collaboration</h2><p class="lede">Researchers and institutions interested in a shared project are welcome to get in touch.</p></div>
   {enquiry_form("collaborate", "Send proposal", "Thank you. The AGLS team will reply by email.", fields="org", message_label="Your idea or project")}
 </div></section>''')
 
     # Families + advocacy
     page("/families.html", "Older people and families", "Information for older people, families and carers on healthy ageing, independence, falls, dementia, medicines and more.",
-    phead("Older people and families", "Older people are individuals with rights, preferences, identities and contributions, not simply recipients of care.", cls="forest") + f'''
+    phead("Older people and families", "Older people are individuals with rights, preferences, identities and contributions, not simply recipients of care.", cls="deep") + f'''
 <section class="band"><div class="in">{EDU_NOTICE}<div style="margin-top:26px">{tiles(FAMILIES)}</div></div></section>
 <section class="band alt"><div class="in"><h2>Latest for families</h2><div data-posts data-section="families" data-empty="Guides for older people and families are being written and clinically reviewed."></div></div></section>''')
     page("/advocacy.html", "Advocacy and healthy ageing", "AGLS advocacy for dignity, autonomy and the rights of older people, and for healthy, active and meaningful ageing.",
-    phead("Advocacy and healthy ageing", "Advocacy for dignity, autonomy and the rights of older people, and for healthy, active and meaningful ageing.", cls="forest") + f'''
+    phead("Advocacy and healthy ageing", "Advocacy for dignity, autonomy and the rights of older people, and for healthy, active and meaningful ageing.", cls="deep") + f'''
 <section class="band"><div class="in split">
   <div><h2>What we stand for</h2><ul class="dash"><li>Dignity, autonomy and decision-making in later life.</li><li>Awareness of ageism and the rights of older people.</li><li>Independence, mobility and the prevention of dependency.</li><li>Community inclusion and accessible healthcare.</li><li>Palliative care and compassionate support.</li></ul></div>
   <div class="card" style="background:var(--beige)"><p class="quote" style="font-size:26px">We empathise, rather than sympathise; empower, rather than create dependency; and treat the person, not just the disease.</p></div>
@@ -396,7 +388,7 @@ def build():
 
     # Join, contact, verify
     page("/join.html", "Join AGLS", "Join AGLS: clinicians, academics, educators, researchers and healthcare professionals who share our values.",
-    phead("Join AGLS", "Clinicians, academics, educators, researchers and healthcare professionals who share these values are invited to take part.", cls="forest") + f'''
+    phead("Join AGLS", "Clinicians, academics, educators, researchers and healthcare professionals who share these values are invited to take part.", cls="deep") + f'''
 <section class="band"><div class="in split">
   <div><h2>Ways to take part</h2><ul class="dash"><li>Teach on AGLS courses, webinars and grand rounds.</li><li>Write or review clinical articles and resources.</li><li>Join research projects and networks.</li><li>Mentor learners and early-career professionals.</li><li>Bring your institution into an international partnership.</li></ul>
   <p class="note" style="margin-top:20px">Membership is free while AGLS is being established. The AGLS team reviews every application and replies by email.</p></div>
@@ -417,7 +409,7 @@ def build():
     phead("Verify a certificate", "Enter the certificate number printed on an AGLS certificate.") + '''
 <section class="band"><div class="in narrow">
   <form id="verify" class="f formcard" novalidate><label>Certificate number<input id="code" name="code" placeholder="AGL-XXXX-XXXX" autocapitalize="characters" required></label>
-  <button class="btn teal" type="submit" style="justify-self:start">Check</button><p id="verify-out" class="msg" role="status" hidden></p></form>
+  <button class="btn" type="submit" style="justify-self:start">Check</button><p id="verify-out" class="msg" role="status" hidden></p></form>
 </div></section>''')
 
     # Legal
@@ -461,9 +453,9 @@ def build():
 <section class="band"><div class="center-card">
   <h1 style="font-size:34px">Sign in</h1>
   <div id="step-email"><p>For AGLS learners, faculty and admins. We'll email you a 6-digit code. There is no password.</p>
-    <form id="email-form" class="f" novalidate><label>Email<input id="email" type="email" autocomplete="email" required></label><button class="btn teal" type="submit">Email me a code</button></form></div>
+    <form id="email-form" class="f" novalidate><label>Email<input id="email" type="email" autocomplete="email" required></label><button class="btn" type="submit">Email me a code</button></form></div>
   <div id="step-code" class="hidden"><p>We sent a code to <b id="sent-to"></b>. It can take a minute; check spam if it doesn't arrive.</p>
-    <form id="code-form" class="f" novalidate><label>6-digit code<input id="code" class="codebox" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label><button class="btn teal" type="submit">Sign in</button></form>
+    <form id="code-form" class="f" novalidate><label>6-digit code<input id="code" class="codebox" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label><button class="btn" type="submit">Sign in</button></form>
     <p><button class="btn small line" id="again" type="button">Use a different email</button></p></div>
   <div id="step-pending" class="hidden"><p>You're signed in as <b id="pending-email"></b>, but this email doesn't have AGLS access yet.</p><p>If you have been offered a course place, ask your faculty to approve this email. Otherwise <a href="/contact.html?about=course">ask for a place</a>.</p><p><button class="btn small line" data-signout type="button">Sign out</button></p></div>
   <p class="msg err hidden" id="err" role="alert"></p>
@@ -475,7 +467,7 @@ def build():
   <div class="grid g4" id="stats"><div class="stat"><b>…</b><span>Loading</span></div></div>
   <div class="split" style="margin-top:34px">
     <article class="card"><h2 style="font-size:28px">AGLS online course</h2><p id="course-line">Loading your progress…</p><div class="progress" aria-hidden="true"><i id="bar" style="width:0"></i></div>
-    <div class="cta" style="margin-top:20px"><a class="btn teal" href="/learn/course.html" id="go">Continue the course</a></div></article>
+    <div class="cta" style="margin-top:20px"><a class="btn" href="/learn/course.html" id="go">Continue the course</a></div></article>
     <article class="card"><h2 style="font-size:28px">Certificate</h2><div id="cert"><p>Finish the course and your care plan to earn your certificate.</p></div></article>
   </div>
   <p class="note" style="margin-top:26px" id="staff-link"></p>
@@ -487,7 +479,7 @@ def build():
   <div class="grid g4" id="fstats"></div>
   <h2 style="margin-top:34px;font-size:28px">Approve learners</h2>
   <form id="approve" class="f card" novalidate><label>Emails, one per line (optionally "Name, email")<textarea id="ap-list" placeholder="Asha Rao, asha@example.org"></textarea></label>
-  <label>Note (batch, institution)<input id="ap-note"></label><button class="btn teal" type="submit" style="justify-self:start">Approve for the AGLS course</button><p class="msg" id="ap-out" hidden></p></form>
+  <label>Note (batch, institution)<input id="ap-note"></label><button class="btn" type="submit" style="justify-self:start">Approve for the AGLS course</button><p class="msg" id="ap-out" hidden></p></form>
   <h2 style="margin-top:34px;font-size:28px">All learners</h2>
   <div class="toolbar"><input id="lq" type="search" placeholder="Search name, email, institution" aria-label="Search learners"><button class="btn small line" id="csv" type="button">Copy as CSV</button></div>
   <div class="tablewrap"><table class="t"><thead><tr><th>Learner</th><th>Institution</th><th>Lessons</th><th>Case</th><th>Care plan</th><th>Certificate</th><th>Last active</th><th></th></tr></thead><tbody id="rows"><tr><td colspan="8" class="empty">Loading…</td></tr></tbody></table></div>
@@ -515,7 +507,7 @@ def build():
 <section class="band"><div class="in split"><div><h2>Main pages</h2><ul class="dash">{"".join(f'<li><a href="{h}">{e(t)}</a></li>' for t, h in links)}</ul></div><div><h2>Topics</h2>{tl}</div></div></section>''')
 
     page("/404.html", "Page not found", "That page could not be found.", phead("Page not found", "The page you asked for isn't here. It may have moved.") + '''
-<section class="band"><div class="in cta"><a class="btn teal" href="/">Go to the home page</a><a class="btn line" href="/sitemap.html">See every page</a></div></section>''', noindex=True)
+<section class="band"><div class="in cta"><a class="btn" href="/">Go to the home page</a><a class="btn line" href="/sitemap.html">See every page</a></div></section>''', noindex=True)
 
     # sitemap.xml, robots, CNAME
     today = datetime.date.today().isoformat()
