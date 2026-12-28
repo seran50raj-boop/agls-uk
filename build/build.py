@@ -145,12 +145,14 @@ COURSE_CARD = '''<div class="feature">
   </div>
 </div>'''
 
-DEDICATION = '''<div class="grid g2">
-<article class="card"><h3>Dr Vinayak Dhondiba Male</h3><div class="role">Former Director, Government of Maharashtra Health Services, Maharashtra</div>
+DEDICATION = '''<div class="memorials">
+<article class="memorial"><img src="/assets/people/vinayak-male.jpg" alt="Portrait of Dr Vinayak Dhondiba Male" width="800" height="1000" loading="lazy">
+<h3>Dr Vinayak Dhondiba Male</h3><div class="role">Former Director, Government of Maharashtra Health Services, Maharashtra</div>
 <p>Dr Vinayak Dhondiba Male was a dedicated medical professional who served in Maharashtra's public health system until his passing in February 2018.</p>
 <p>Registered with the Maharashtra Medical Council, he contributed to state healthcare administration and medical service. He was respected among colleagues and communities for his commitment to public welfare, clinical care and the advancement of public healthcare.</p>
 <p>His legacy represents the values of service, humanity, generosity and responsibility towards society.</p></article>
-<article class="card"><h3>Dr Sameer Sudhir Kadam</h3><div class="role">Cardiothoracic and Vascular Surgeon · Academic Leader, MGM Institute of Health Sciences, Navi Mumbai, India</div>
+<article class="memorial"><img src="/assets/people/sameer-kadam.jpg" alt="Portrait of Dr Sameer Sudhir Kadam" width="800" height="1000" loading="lazy">
+<h3>Dr Sameer Sudhir Kadam</h3><div class="role">Cardiothoracic and Vascular Surgeon · Academic Leader, MGM Institute of Health Sciences, Navi Mumbai, India</div>
 <p>Dr Sameer Sudhir Kadam was a cardiothoracic and vascular surgeon and academic leader at MGM Institute of Health Sciences (MGMIHS), Navi Mumbai, India. He passed away in March 2026.</p>
 <p>His contribution to specialist surgical care and medical academia forms an important part of the dedication behind AGLS.</p>
 <p>His legacy will be honoured through the continued promotion of clinical excellence, education, academic collaboration and service to patients.</p></article>
@@ -221,9 +223,9 @@ def build():
   <h2>Coming up</h2><div class="grid g3" data-events data-limit="3" data-hide-empty></div>
 </div></section>
 
-<section class="band dedic center"><div class="in narrow">
+<section class="band dedic center"><div class="in" style="max-width:900px">
   <p class="eyebrow">In honour of those who served</p>
-  <div class="names"><div>Dr Vinayak Dhondiba Male<small>Former Director, Maharashtra Health Services</small></div><div>Dr Sameer Sudhir Kadam<small>Cardiothoracic and Vascular Surgeon, MGM Institute of Health Sciences</small></div></div>
+  <div class="names"><div><img src="/assets/people/vinayak-male.jpg" alt="Portrait of Dr Vinayak Dhondiba Male" width="800" height="1000" loading="lazy">Dr Vinayak Dhondiba Male<small>Former Director, Maharashtra Health Services</small></div><div><img src="/assets/people/sameer-kadam.jpg" alt="Portrait of Dr Sameer Sudhir Kadam" width="800" height="1000" loading="lazy">Dr Sameer Sudhir Kadam<small>Cardiothoracic and Vascular Surgeon, MGM Institute of Health Sciences</small></div></div>
   <a class="btn line" href="/legacy.html">Read the dedication</a>
 </div></section>''', cur="/")
 
@@ -283,7 +285,7 @@ def build():
     # Legacy + pillars
     page("/legacy.html", "Our legacy and four pillars", "AGLS is dedicated to Dr Vinayak Dhondiba Male and Dr Sameer Sudhir Kadam, and built on four pillars.",
     phead("Our legacy and four pillars", "AGLS is dedicated to the memory and legacy of two distinguished medical professionals whose lives and work represent service, commitment, compassion and contribution to healthcare and medical education.", cls="deep") + f'''
-<section class="band"><div class="in"><h2>In honour of those who served</h2>{DEDICATION}</div></section>
+<section class="band alt"><div class="in"><h2 class="center" style="margin-bottom:40px">In honour of those who served</h2>{DEDICATION}</div></section>
 <section class="band alt"><div class="in narrow">
   <h2>The purpose of this dedication</h2>
   <p class="lede">AGLS will carry forward the values represented by these two professionals: service to humanity, commitment to healthcare, professional integrity, education and the belief that medical knowledge should benefit society.</p>

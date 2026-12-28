@@ -16,7 +16,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;margin:0 0 .4
 h1{font-size:clamp(36px,4.6vw,58px)}h2{font-size:clamp(28px,3.2vw,40px)}h3{font-size:22px;font-weight:600;letter-spacing:-.005em}
 p{margin:0 0 1em}b,strong{font-weight:600}a{color:inherit}
 main a:not(.btn):not(.tile):not(.door):not(.person):not(.list-item){color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 .band{padding-block:clamp(64px,8vw,120px);padding-inline:max(5vw,18px)}.in{max-width:1200px;margin:0 auto}.narrow{max-width:760px}.center{text-align:center}.center .lede{margin-inline:auto}
 .lede{font-size:clamp(18px,1.5vw,21px);color:var(--soft);max-width:38em;line-height:1.55}
 .eyebrow{font-weight:600;color:var(--accent);font-size:15.5px;margin:0 0 12px}
@@ -95,8 +95,10 @@ nav.main .go{background:var(--teal);color:#fff;margin-left:8px;padding-inline:18
 
 /* dedication */
 .dedic{background:var(--sand)}
-.dedic .names{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:center;margin:26px 0}
-.dedic .names div{font-family:var(--serif);font-size:clamp(22px,2.4vw,30px)}
+.dedic .names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px;margin:30px 0 34px}
+.dedic .names div{font-family:var(--serif);font-size:clamp(21px,2.2vw,27px);line-height:1.2}
+.dedic .names img{width:100%;max-width:300px;margin:0 auto 14px;aspect-ratio:4/5;object-fit:cover}
+@media (max-width:560px){.dedic .names{grid-template-columns:1fr}}
 .dedic .names small{display:block;font-family:var(--sans);font-size:15px;color:var(--soft);margin-top:4px}
 
 /* inner page heads */
@@ -207,3 +209,7 @@ footer.foot a{color:var(--ink);text-decoration:none}footer.foot a:hover{text-dec
 footer.foot .motto{font-family:var(--serif);font-size:22px;color:var(--ink);line-height:1.3;margin-bottom:10px}
 footer.foot .small{max-width:1200px;margin:40px auto 0;padding-top:20px;border-top:1px solid var(--line);font-size:14.5px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px}
 @media (max-width:820px){footer.foot .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.memorials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+.memorial img{width:100%;max-width:340px;margin:0 auto 20px;aspect-ratio:4/5;object-fit:cover}
+.memorial h3{font-size:28px;text-align:center;margin-bottom:4px}.memorial .role{text-align:center;color:var(--accent);font-weight:600;margin-bottom:18px}
+@media (max-width:760px){.memorials{grid-template-columns:1fr}}
