@@ -73,10 +73,14 @@ FOOTER = f'''<footer class="foot"><div class="cols">
 <div class="small"><span>© {YEAR} AGLS · Advanced Geriatric Life Support</span><span>Educational content, not individual medical advice.</span></div>
 </footer>'''
 
+import hashlib
+def ver(rel):
+    return hashlib.sha1(open(os.path.join(ROOT, rel), "rb").read()).hexdigest()[:8]
+
 def page(path, title, desc, body, cur=None, scripts=("site",), noindex=False):
     full = "AGLS · Advanced Geriatric Life Support" if path == "/index.html" else f"{title} · AGLS"
     canon = SITE + ("/" if path == "/index.html" else path.replace("/index.html", "/"))
-    js = "".join(f'<script type="module" src="/js/{s}.js"></script>' for s in scripts)
+    js = "".join(f'<script type="module" src="/js/{s}.js?v={ver("js/" + s + ".js")}"></script>' for s in scripts)
     robots = '<meta name="robots" content="noindex">' if noindex else ""
     doc = f'''<!DOCTYPE html>
 <html lang="en-GB">
@@ -91,7 +95,7 @@ def page(path, title, desc, body, cur=None, scripts=("site",), noindex=False):
 <meta property="og:title" content="{e(full)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:type" content="website">
 <link rel="preload" href="/assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/site.css?v={ver("css/site.css")}">
 </head>
 <body>
 {header(cur or path)}
