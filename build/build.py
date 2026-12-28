@@ -91,7 +91,7 @@ def page(path, title, desc, body, cur=None, scripts=("site",), noindex=False):
 <meta name="description" content="{e(desc)}">{robots}
 <link rel="canonical" href="{canon}">
 <link rel="icon" href="/assets/art/agls-mark.svg" type="image/svg+xml">
-<meta name="theme-color" content="#12302c">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="{e(full)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{canon}"><meta property="og:type" content="website">
 <link rel="preload" href="/assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -136,7 +136,7 @@ def pillars(tone=""):
 PILLARS = pillars()
 
 COURSE_CARD = '''<div class="feature">
-  <div class="pic" style="background:#12302c"><img src="/assets/art/pulse.svg" alt="" loading="lazy" style="object-position:50% 50%"></div>
+  <div class="pic"><img src="/assets/art/pulse.svg" alt="" loading="lazy" style="object-position:50% 50%"></div>
   <div class="txt"><span class="tag">Open now · online</span>
     <h2 style="font-size:clamp(28px,3vw,40px)">The AGLS online course</h2>
     <p class="lede" style="font-size:18.5px">Emergency care of older people, case by case. Written by Dr Varsha Reddy Jayar, Course Director.</p>

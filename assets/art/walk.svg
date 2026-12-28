@@ -3,7 +3,7 @@
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4dfb4"/><stop offset=".55" stop-color="#fbf1dc"/><stop offset="1" stop-color="#fdf8ee"/></linearGradient>
 <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe7b0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe7b0" stop-opacity="0"/></radialGradient>
 <linearGradient id="path" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6ead2"/><stop offset="1" stop-color="#e9d6b0"/></linearGradient>
-<linearGradient id="h4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#245a44"/><stop offset="1" stop-color="#173f31"/></linearGradient>
+<linearGradient id="h4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a9a80"/><stop offset="1" stop-color="#3f7d66"/></linearGradient>
 </defs>
 <rect width="1200" height="1400" fill="url(#sky)"/>
 <circle cx="760" cy="560" r="320" fill="url(#halo)"/>
@@ -12,8 +12,8 @@
 <path d="M0 700 C180 640 330 660 470 690 S760 650 900 640 1100 660 1200 640 V1400 H0Z" fill="#c9ddd2"/>
 <path d="M0 790 C160 740 300 760 460 780 S780 730 950 735 1120 760 1200 745 V1400 H0Z" fill="#94bba9"/>
 <g fill="#5f9581"><circle cx="980" cy="700" r="34"/><circle cx="1012" cy="712" r="26"/><rect x="986" y="716" width="8" height="40" fill="#4e7f6c"/></g>
-<path d="M0 900 C200 840 360 860 540 880 S860 830 1020 850 1150 870 1200 860 V1400 H0Z" fill="#4f8a70"/>
-<g fill="#33705a"><circle cx="190" cy="830" r="52"/><circle cx="240" cy="846" r="40"/><circle cx="150" cy="852" r="36"/><rect x="190" y="860" width="12" height="60" fill="#2a5d4b"/></g>
+<path d="M0 900 C200 840 360 860 540 880 S860 830 1020 850 1150 870 1200 860 V1400 H0Z" fill="#7fb19b"/>
+<g fill="#5c957f"><circle cx="190" cy="830" r="52"/><circle cx="240" cy="846" r="40"/><circle cx="150" cy="852" r="36"/><rect x="190" y="860" width="12" height="60" fill="#2a5d4b"/></g>
 <path d="M0 1040 C220 980 420 1000 600 1020 S940 970 1200 1000 V1400 H0Z" fill="url(#h4)"/>
 <path d="M752 780 C700 830 790 870 720 920 C640 975 560 1000 600 1070 C640 1140 520 1250 420 1400 H820 C860 1260 760 1150 760 1080 C760 1010 830 980 800 925 C775 880 760 830 768 780Z" fill="url(#path)"/>
 <g fill="#183a36">
