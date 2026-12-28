@@ -199,9 +199,16 @@ def build():
   <figure class="arch"><img src="/assets/art/walk.svg" alt="An older person with a walking stick and a younger companion walking arm in arm along a path through green hills at sunrise" width="1200" height="1400"></figure>
 </div></section>
 
-<section class="band quote-band"><div class="in">
-  <p class="quote">Ageing is inevitable. Losing dignity and independence should not be.</p>
-  <p class="by">We care for those who cared for us.</p>
+<section class="band quote-band"><div class="in emblem">
+  <figure class="emblem-art"><img src="/assets/art/agls-logo-480.png" srcset="/assets/art/agls-logo-480.png 1x, /assets/art/agls-logo-960.png 2x" alt="The AGLS emblem: a banyan tree whose trunk forms the letter L" width="480" height="282" loading="lazy"></figure>
+  <div class="emblem-text">
+    <p class="eyebrow">Our emblem</p>
+    <h2>The banyan tree</h2>
+    <p>In India the banyan is the tree a village gathers under. It lives for centuries, and as it ages it sends down new roots from its branches. Those roots grow into new trunks that hold the old limbs up, so the tree grows stronger and wider with age, not weaker.</p>
+    <p>That is the idea behind AGLS. Its trunk forms the L of the name, rooted in life support and the care of older people. The hanging roots stand for the clinicians, families and carers who hold older people up. The gold leaves are the wisdom that comes with age.</p>
+    <p class="quote">Ageing is inevitable. Losing dignity and independence should not be.</p>
+    <p class="by">We care for those who cared for us.</p>
+  </div>
 </div></section>
 
 <section class="band"><div class="in">
@@ -301,7 +308,6 @@ def build():
   <h2>Principal leadership</h2><div class="grid g2" data-people="leadership"></div>
   <h2 style="margin-top:48px">Contributors and collaborators</h2><div class="grid g2" data-people="contributor"></div>
   <h2 style="margin-top:48px">Faculty</h2><div class="grid g2" data-people="faculty" data-empty="Faculty profiles will appear here."></div>
-  <h2 style="margin-top:48px">Website and online learning</h2><div class="grid g2" data-people="team"></div>
   <p class="note" style="margin-top:30px">Profiles, photographs, biographies and role descriptions are published once approved by the people concerned.</p>
 </div></section>''')
     page("/person.html", "Profile", "AGLS leadership and contributor profile.", '<div id="person"><section class="phead band"><div class="in"><h1>Profile</h1></div></section><section class="band"><div class="in"><p class="empty">Loading…</p></div></section></div>', cur="/leadership.html")

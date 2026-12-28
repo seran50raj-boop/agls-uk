@@ -164,3 +164,14 @@ if (vf) {
   vf.addEventListener("submit", ev => { ev.preventDefault(); const c = vf.elements.code.value.trim(); if (c) check(c); });
   const c = qs.get("code"); if (c) { vf.elements.code.value = c; check(c); }
 }
+
+// Draw the line icons as they come into view
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const boxes = document.querySelectorAll('.door, .pillar');
+  if (!boxes.length) return;
+  boxes.forEach(b => b.querySelectorAll('svg *').forEach(el => el.setAttribute('pathLength', '1')));
+  document.documentElement.classList.add('js-motion');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } }), { threshold: .35 });
+  boxes.forEach(b => io.observe(b));
+})();
