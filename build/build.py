@@ -226,6 +226,12 @@ def build():
   {PILLARS}
 </div></section>
 
+<section class="band home-leaders"><div class="in">
+  <div class="center" style="margin-bottom:36px"><p class="eyebrow">Who leads AGLS</p><h2>Principal leadership</h2></div>
+  <div class="grid g3" data-people="leadership"></div>
+  <p class="center" style="margin-top:30px"><a class="btn line" href="/leadership.html">Meet our leadership and contributors</a></p>
+</div></section>
+
 <section class="band" data-section-if="events" hidden><div class="in">
   <h2>Coming up</h2><div class="grid g3" data-events data-limit="3" data-hide-empty></div>
 </div></section>

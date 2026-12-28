@@ -234,3 +234,8 @@ footer.foot .small{max-width:1200px;margin:40px auto 0;padding-top:20px;border-t
 .door:hover svg,.pillar:hover svg{animation:agls-float 1.6s ease-in-out infinite}
 .emblem-art img{animation:agls-float 8s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.phead .sun,.emblem-art img,.door:hover svg,.pillar:hover svg{animation:none}.js-motion .door svg *,.js-motion .pillar svg *{stroke-dasharray:none;stroke-dashoffset:0;animation:none!important}}
+
+/* home: principal leadership */
+.home-leaders .person{flex-direction:column;text-align:center;gap:14px;padding:32px 22px;height:100%}
+.home-leaders .person .mono{width:96px;height:96px;font-size:30px}
+.home-leaders .person h3{font-size:22px}
