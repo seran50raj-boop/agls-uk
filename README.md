@@ -1,6 +1,8 @@
-# agls.uk (public)
+# agls.uk
 
-This repository serves the public address **agls.uk**, which currently shows an "under development" page.
+Static website for AGLS, served by GitHub Pages at https://agls.uk, with Supabase for sign-in, the course, forms and editable content.
 
-The full website is developed in **seran50raj-boop/agls-uk-dev** and previewed at **dev.agls.uk**.
-When it is ready to launch, the development site is copied back here.
+- Edit shared header, footer and page text in `build/build.py`, then run `python3 build/build.py` to regenerate the pages.
+- Articles, news, people, events, messages and faculty/admin access are edited in the site itself at `/admin/` (admins only).
+- The AGLS online course lives in `learn/`.
+- Styles: `css/site.css`. Scripts: `js/` (auth, public pages, login, dashboard, faculty, admin).

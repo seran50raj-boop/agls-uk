@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1400" role="img" aria-label="Two people walking together along a path through green hills at sunrise">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4dfb4"/><stop offset=".55" stop-color="#fbf1dc"/><stop offset="1" stop-color="#fdf8ee"/></linearGradient>
+<radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe7b0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe7b0" stop-opacity="0"/></radialGradient>
+<linearGradient id="path" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6ead2"/><stop offset="1" stop-color="#e9d6b0"/></linearGradient>
+<linearGradient id="h4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a9a80"/><stop offset="1" stop-color="#3f7d66"/></linearGradient>
+</defs>
+<style>
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.08);opacity:1}}
+@keyframes rise{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes fly{0%{transform:translate(-260px,40px)}100%{transform:translate(1400px,-120px)}}
+@keyframes flap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-.6)}}
+@keyframes drift{0%{transform:translateX(-320px)}100%{transform:translateX(1400px)}}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes stepA{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes stepB{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-4deg)}}
+@keyframes shimmer{0%,100%{opacity:.35}50%{opacity:.7}}
+.halo{transform-box:fill-box;transform-origin:center;animation:breathe 7s ease-in-out infinite}
+.sun{animation:rise 9s ease-in-out infinite}
+.flock{animation:fly 26s linear infinite}
+.flock .b{transform-box:fill-box;transform-origin:center;animation:flap .9s ease-in-out infinite}
+.flock .b:nth-child(2){animation-delay:-.3s}.flock .b:nth-child(3){animation-delay:-.6s}
+.c1{animation:drift 70s linear infinite;animation-delay:-20s}.c2{animation:drift 95s linear infinite;animation-delay:-60s}
+.tree{transform-box:fill-box;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite}
+.tree.t2{animation-duration:7.5s;animation-delay:-2s}
+.pair{animation:bob 1.4s ease-in-out infinite}
+.leg{transform-box:fill-box;transform-origin:50% 0;animation:stepA 1.4s ease-in-out infinite}
+.leg.b2{animation-name:stepB}
+.cane{transform-box:fill-box;transform-origin:50% 0;animation:stepB 1.4s ease-in-out infinite}
+.glow{animation:shimmer 7s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="1200" height="1400" fill="url(#sky)"/>
+<g class="sun"><circle class="halo" cx="760" cy="560" r="320" fill="url(#halo)"/><circle cx="760" cy="560" r="96" fill="#e6ad52"/></g>
+<g fill="#fff" opacity=".75"><g class="c1"><ellipse cx="200" cy="300" rx="120" ry="26"/><ellipse cx="250" cy="282" rx="70" ry="28"/></g><g class="c2"><ellipse cx="500" cy="460" rx="150" ry="22"/><ellipse cx="460" cy="444" rx="80" ry="24"/></g></g>
+<g class="flock" fill="none" stroke="#8b6a3a" stroke-width="5" stroke-linecap="round" opacity=".55"><path class="b" d="M300 330q18-16 36 0q18-16 36 0"/><path class="b" d="M420 270q13-11 26 0q13-11 26 0"/><path class="b" d="M360 400q10-9 20 0q10-9 20 0"/></g>
+<path d="M0 700 C180 640 330 660 470 690 S760 650 900 640 1100 660 1200 640 V1400 H0Z" fill="#c9ddd2"/>
+<path d="M0 790 C160 740 300 760 460 780 S780 730 950 735 1120 760 1200 745 V1400 H0Z" fill="#94bba9"/>
+<g class="tree t2" fill="#5f9581"><circle cx="980" cy="700" r="34"/><circle cx="1012" cy="712" r="26"/><rect x="986" y="716" width="8" height="40" fill="#4e7f6c"/></g>
+<path d="M0 900 C200 840 360 860 540 880 S860 830 1020 850 1150 870 1200 860 V1400 H0Z" fill="#7fb19b"/>
+<g class="tree" fill="#5c957f"><circle cx="190" cy="830" r="52"/><circle cx="240" cy="846" r="40"/><circle cx="150" cy="852" r="36"/><rect x="190" y="860" width="12" height="60" fill="#2a5d4b"/></g>
+<path d="M0 1040 C220 980 420 1000 600 1020 S940 970 1200 1000 V1400 H0Z" fill="url(#h4)"/>
+<path d="M752 780 C700 830 790 870 720 920 C640 975 560 1000 600 1070 C640 1140 520 1250 420 1400 H820 C860 1260 760 1150 760 1080 C760 1010 830 980 800 925 C775 880 760 830 768 780Z" fill="url(#path)"/>
+<g class="pair" fill="#183a36">
+ <circle cx="550" cy="1056" r="22"/>
+ <path d="M532 1080 C518 1104 514 1146 518 1190 L590 1190 C592 1146 586 1104 570 1082 C560 1075 542 1074 532 1080Z"/>
+ <path class="leg" d="M528 1188 L522 1262 L539 1262 L552 1192Z"/><path class="leg b2" d="M566 1192 L578 1262 L595 1262 L584 1188Z"/>
+ <path d="M524 1118 C514 1150 508 1180 504 1196" stroke="#183a36" stroke-width="12" fill="none" stroke-linecap="round"/>
+ <path class="cane" d="M503 1196 L494 1264" stroke="#5b3d1f" stroke-width="6" fill="none" stroke-linecap="round"/>
+ <path d="M531 1080 C545 1090 558 1090 572 1080 L576 1092 C562 1102 544 1103 528 1092Z" fill="#d79a2b"/>
+ <path d="M566 1092 L578 1128 L568 1130 L558 1096Z" fill="#d79a2b"/>
+ <circle cx="644" cy="1036" r="22"/>
+ <path d="M624 1062 C612 1086 610 1132 614 1188 L674 1188 C678 1132 674 1088 662 1064 C654 1058 632 1057 624 1062Z"/>
+ <path class="leg b2" d="M618 1186 L614 1262 L630 1262 L642 1190Z"/><path class="leg" d="M654 1190 L666 1262 L682 1262 L670 1186Z"/>
+ <path d="M624 1098 C606 1108 590 1114 576 1112" stroke="#183a36" stroke-width="12" fill="none" stroke-linecap="round"/>
+</g>
+<ellipse class="glow" cx="602" cy="1266" rx="96" ry="10" fill="#c9b48b" opacity=".55"/>
+</svg>

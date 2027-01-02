@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="A pulse line crossing green hills under a rising sun">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e7c6"/><stop offset="1" stop-color="#fdf8ee"/></linearGradient>
+<radialGradient id="g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe7b0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe7b0" stop-opacity="0"/></radialGradient></defs>
+<style>
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.07)}24%{transform:scale(1)}}
+@keyframes trace{0%{stroke-dashoffset:1600}60%,100%{stroke-dashoffset:0}}
+@keyframes fade{0%,55%{opacity:1}90%,100%{opacity:0}}
+@keyframes ping{0%{transform:scale(.6);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+@keyframes roll{0%,100%{transform:translateX(0)}50%{transform:translateX(-26px)}}
+.halo{transform-box:fill-box;transform-origin:center;animation:beat 2.4s ease-in-out infinite}
+.line{stroke-dasharray:1600;animation:trace 2.4s cubic-bezier(.3,.6,.4,1) infinite,fade 2.4s linear infinite}
+.base{opacity:.18}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 2.4s ease-out infinite;animation-delay:.35s}
+.h1{animation:roll 14s ease-in-out infinite}.h2{animation:roll 10s ease-in-out infinite reverse}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.line{stroke-dasharray:none}}
+</style>
+<rect width="1200" height="900" fill="url(#s)"/>
+<circle class="halo" cx="600" cy="520" r="300" fill="url(#g)"/>
+<circle cx="600" cy="520" r="120" fill="#e6ad52"/>
+<path class="h1" d="M-40 600 C200 560 380 580 600 600 S980 560 1240 590 V900 H-40Z" fill="#a9cbbb"/>
+<path class="h2" d="M-40 690 C240 650 460 670 640 690 S1000 650 1240 680 V900 H-40Z" fill="#6fa18c"/>
+<path class="base" d="M0 470 H330 L372 470 L400 400 L436 560 L470 300 L508 620 L540 470 L600 470 H1200" fill="none" stroke="#1a6c63" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+<path class="line" d="M0 470 H330 L372 470 L400 400 L436 560 L470 300 L508 620 L540 470 L600 470 H1200" fill="none" stroke="#1a6c63" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="ping" cx="470" cy="300" r="10" fill="none" stroke="#1a6c63" stroke-width="4"/>
+<circle cx="470" cy="300" r="10" fill="#1a6c63"/>
+</svg>
